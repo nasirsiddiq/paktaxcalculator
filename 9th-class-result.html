@@ -53,9 +53,9 @@
   .result-card{margin-top:18px;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 var(--ink);}
   .result-head{padding:10px 16px;background:var(--rc);color:#fff;font-weight:800;font-family:'Bricolage Grotesque',sans-serif;font-size:1.15rem;}
   .result-head.dark{color:var(--ink);}
-  .result-body{padding:16px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .result-body{padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
   .lbl{font-size:.75rem;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em;}
-  .big{font-family:'Bricolage Grotesque',sans-serif;font-size:2.4rem;font-weight:800;line-height:1;}
+  .big{font-family:'Bricolage Grotesque',sans-serif;font-size:2.1rem;font-weight:800;line-height:1;}
   .fine{font-size:.78rem;color:var(--muted);}
   .result-card .fine{padding:0 16px 14px;}
 
@@ -121,6 +121,7 @@ function buildResults(){
     for(let i=0;i<arr.length;i+=2){ roll += arr[i]; RESULT_MAP.set(roll,[arr[i+1],sec]); }
   }
 }
+const TOTAL_MARKS = 550;
 const secLabel = s => s==='F' ? 'FAIL' : 'PASS IN 0'+s+' PAPER'+(s==='1'?'':'S');
 $('rollInput').addEventListener('input', e=>{ e.target.value = e.target.value.replace(/\D/g,'').slice(0,6); });
 $('rollForm').addEventListener('submit', e=>{
@@ -141,8 +142,9 @@ $('rollForm').addEventListener('submit', e=>{
     <div class="result-body">
       <div><div class="lbl">Roll number</div><div class="big">${esc(v)}</div></div>
       <div><div class="lbl">Marks (gazette)</div><div class="big">${rwc?'RWC':marks}</div></div>
+      <div><div class="lbl">Percentage</div><div class="big">${rwc?'—':(marks/TOTAL_MARKS*100).toFixed(2)+'%'}</div></div>
     </div>
-    <div class="fine">${rwc?'Is roll number ke samne gazette mein “RWC” likha hai — tafseel ke liye Board office se rabta karein. ':''}Yeh label gazette ke mutabiq hai; final status Board se confirm karein.</div>
+    <div class="fine">${rwc?'Is roll number ke samne gazette mein “RWC” likha hai — tafseel ke liye Board office se rabta karein. ':''}Yeh label gazette ke mutabiq hai; final status Board se confirm karein. Percentage 550 total marks ke hisab se hai.</div>
   </div>`;
 });
 if(location.hash==='#result' || !location.hash) $('rollInput').focus({preventScroll:true});
